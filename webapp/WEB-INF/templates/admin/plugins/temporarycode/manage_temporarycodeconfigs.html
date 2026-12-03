@@ -1,54 +1,43 @@
-<#include "managecode_tabs.html" />
-<@tabs2 tab="temporarycodeconfig" />
-
-<@box>
-	<@boxHeader title='#i18n{temporarycode.manage_temporarycodeconfig.title}' boxTools=true>
-		<@tform class='form-inline pull-right' name='manage_temporarycodeconfig' action='jsp/admin/plugins/temporarycode/ManageTemporaryCodeConfigs.jsp'>
-			<@button type='submit' name='view_createTemporaryCodeConfig' buttonIcon='plus' title='#i18n{temporarycode.manage_temporarycodeconfigs.buttonAdd}' />
-		</@tform>
-	</@boxHeader>
-	<@boxBody>    
-    <@messages infos=infos />
-    <@paginationAdmin paginator=paginator combo=1 />
-    <div class="clearfix"></div>
-    <@table>
-        <tr>
-            <th>#i18n{temporarycode.manage_temporarycodeconfigs.columnId}</th>
-            <th>#i18n{temporarycode.manage_temporarycodeconfigs.columnCodeLength}</th>
-            <th>#i18n{temporarycode.manage_temporarycodeconfigs.columnValidityTime}</th>
-            <th>#i18n{temporarycode.manage_temporarycodeconfigs.columnCharacter}</th>
-            <th>#i18n{temporarycode.manage_temporarycodeconfigs.columnDefault}</th>
-            <th>#i18n{portal.util.labelActions}</th>
-        </tr>
-        <@tableHeadBodySeparator />
-        <#list temporarycodeconfig_list as temporarycodeconfig >
-        <tr>
-            <td>
-				${temporarycodeconfig.id}
-			</td>
-            <td>
-				${temporarycodeconfig.codeLength}
-			</td>
-            <td>
-				${temporarycodeconfig.validityTime}
-			</td>
-            <td>
-				${temporarycodeconfig.characterType}
-			</td>
-            <td>
-				${(temporarycodeconfig.default?string('Oui','Non')!)}
-			</td>
-        	<td>
-				<@aButton href='jsp/admin/plugins/temporarycode/ManageTemporaryCodeConfigs.jsp?view=modifyTemporaryCodeConfig&id=${temporarycodeconfig.id}' title='#i18n{portal.util.labelModify}' hideTitle=['all'] buttonIcon='pencil' />
-						
-				<@aButton href='jsp/admin/plugins/temporarycode/ManageTemporaryCodeConfigs.jsp?action=confirmRemoveTemporaryCodeConfig&id=${temporarycodeconfig.id}' title='#i18n{portal.util.labelDelete}' buttonIcon='trash' hideTitle=['all'] color='btn-danger'  />
-
-	        </td>
-        </tr>
-        </#list>
-    </@table>
-
-    <@paginationAdmin paginator=paginator />
-
-  </@boxBody>
-</@box>
+<@pageContainer>
+	<@pageColumn>
+		<@pageHeader title='#i18n{temporarycode.manage_temporarycodeconfigs.title}'>
+			<@aButton href='jsp/admin/plugins/temporarycode/ManageTemporaryCodeConfigs.jsp?view=createTemporaryCodeConfig' buttonIcon='plus' color='primary' title='#i18n{temporarycode.manage_temporarycodeconfigs.buttonAdd}' />
+		</@pageHeader>
+		<@messages infos=infos![] errors=errors![] warnings=warnings![] />
+		<#if temporarycodeconfig_list?has_content>
+			<@manageFeature>
+				<#list temporarycodeconfig_list as temporarycodeconfig>
+				<@manageFeatureItem>
+					<@manageFeatureItemColumn auto=true flex=false>
+						<strong>${temporarycodeconfig.id}</strong>
+						<#if temporarycodeconfig.default><@tag color='success'>#i18n{temporarycode.manage_temporarycodeconfigs.columnDefault}</@tag></#if>
+					</@manageFeatureItemColumn>
+					<@manageFeatureItemColumn auto=true flex=false valign='top'>
+						<@p class='fw-bold fs-3'>#i18n{temporarycode.manage_temporarycodeconfigs.columnCodeLength}</@p>
+						${temporarycodeconfig.codeLength}
+					</@manageFeatureItemColumn>
+					<@manageFeatureItemColumn auto=true flex=false valign='top'>
+						<@p class='fw-bold fs-3'>#i18n{temporarycode.manage_temporarycodeconfigs.columnValidityTime}</@p>
+						${temporarycodeconfig.validityTime}
+					</@manageFeatureItemColumn>
+					<@manageFeatureItemColumn auto=true flex=false valign='top'>
+						<@p class='fw-bold fs-3'>#i18n{temporarycode.manage_temporarycodeconfigs.columnCharacter}</@p>
+						<#if temporarycodeconfig.characterType?has_content>${i18n( 'temporarycode.enum_character_type.' + temporarycodeconfig.characterType?lower_case )}</#if>
+					</@manageFeatureItemColumn>
+					<@manageFeatureItemColumn align='end'>
+						<@aButton href='jsp/admin/plugins/temporarycode/ManageTemporaryCodeConfigs.jsp?view=modifyTemporaryCodeConfig&id=${temporarycodeconfig.id}' title='#i18n{portal.util.labelModify}' buttonIcon='edit' color='primary' class='me-1' hideTitle=['all'] />
+						<#if !temporarycodeconfig.default>
+						<@aButton href='jsp/admin/plugins/temporarycode/ManageTemporaryCodeConfigs.jsp?view=confirmRemoveTemporaryCodeConfig&id=${temporarycodeconfig.id}' title='#i18n{portal.util.labelDelete}' buttonIcon='trash' color='danger' hideTitle=['all'] />
+						</#if>
+					</@manageFeatureItemColumn>
+				</@manageFeatureItem>
+				</#list>
+			</@manageFeature>
+			<@paginationAdmin paginator=paginator combo=1 />
+		<#else>
+			<@card>
+				<@empty title='#i18n{temporarycode.manage_temporarycodeconfigs.noData}' iconName='key-off' actionTitle='#i18n{temporarycode.manage_temporarycodeconfigs.buttonAdd}' actionUrl='jsp/admin/plugins/temporarycode/ManageTemporaryCodeConfigs.jsp?view=createTemporaryCodeConfig' />
+			</@card>
+		</#if>
+	</@pageColumn>
+</@pageContainer>

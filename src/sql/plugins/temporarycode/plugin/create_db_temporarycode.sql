@@ -1,3 +1,7 @@
+-- liquibase formatted sql
+-- changeset temporarycode:create_db_temporarycode.sql
+-- preconditions onFail:MARK_RAN onError:WARN
+-- precondition-sql-check expectedResult:0 SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=database() AND table_name IN ('temporary_code_generated','temporary_code_config')
 
 --
 -- Structure for table temporary_code_generated
@@ -31,4 +35,4 @@ default_temporary_code int default '0' NOT NULL,
 PRIMARY KEY (id_temporary_code_config)
 );
 
-INSERT INTO temporary_code_config VALUES (1,4,10,'NUMERIC',1);
+INSERT INTO temporary_code_config (id_temporary_code_config, code_length, validity_time, character_type, default_temporary_code) VALUES (1,4,10,'NUMERIC',1);

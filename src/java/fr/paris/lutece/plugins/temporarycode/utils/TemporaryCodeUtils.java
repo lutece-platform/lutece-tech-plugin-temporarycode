@@ -83,7 +83,7 @@ public class TemporaryCodeUtils
             useNumbers = true;
         }
         
-        return RandomStringUtils.random( length, useLetters, useNumbers ).toLowerCase( );      
+        return RandomStringUtils.secure( ).next( length, useLetters, useNumbers ).toLowerCase( );      
     }
     
     /**

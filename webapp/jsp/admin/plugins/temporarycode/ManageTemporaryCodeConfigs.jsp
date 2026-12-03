@@ -1,9 +1,9 @@
-<jsp:useBean id="managecodeTemporaryCodeConfig" scope="session" class="fr.paris.lutece.plugins.temporarycode.web.TemporaryCodeConfigJspBean" />
-<% String strContent = managecodeTemporaryCodeConfig.processController ( request , response ); %>
-
 <%@ page errorPage="../../ErrorPage.jsp" %>
+
+${ pageContext.setAttribute( 'strContent', temporaryCodeConfigJspBean.processController( pageContext.request , pageContext.response ) ) }
+
 <jsp:include page="../../AdminHeader.jsp" />
 
-<%= strContent %>
+${ pageContext.getAttribute( 'strContent' ) }
 
 <%@ include file="../../AdminFooter.jsp" %>

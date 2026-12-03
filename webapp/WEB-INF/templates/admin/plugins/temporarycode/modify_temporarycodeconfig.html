@@ -1,28 +1,24 @@
-<#include "managecode_tabs.html" />
-<@tabs2 tab="temporarycodeconfig" />
-
-
-<@box>
-	<@boxHeader title='#i18n{temporarycode.modify_temporarycodeconfig.title}' />
-	<@boxBody>
-    <@tform class="form-horizontal" method="post" name="modify_temporarycodeconfig" action="jsp/admin/plugins/temporarycode/ManageTemporaryCodeConfigs.jsp" >
-			<@messages errors=errors />
-			<@input type="hidden" id="id" name="id" value="${temporarycodeconfig.id}"/>
-			<@input type="hidden" value="${token}" name="token" />
-			
+<@pageContainer>
+	<@pageColumn>
+		<@pageHeader title='#i18n{temporarycode.modify_temporarycodeconfig.title}'>
+			<@aButton href='jsp/admin/plugins/temporarycode/ManageTemporaryCodeConfigs.jsp' title='#i18n{portal.util.labelBack}' buttonIcon='arrow-left' color='light' />
+		</@pageHeader>
+		<@messages errors=errors![] />
+		<@tform type='horizontal' name='modify_temporarycodeconfig' action='jsp/admin/plugins/temporarycode/ManageTemporaryCodeConfigs.jsp' boxed=true>
+			<@input type='hidden' name='id' value='${temporarycodeconfig.id}' />
 			<@formGroup labelFor='code_length' labelKey='#i18n{temporarycode.modify_temporarycodeconfig.labelCodeLength}' mandatory=true>
-				<@input type='text' id='code_length' name='code_length'  value='${temporarycodeconfig.codeLength!\'\'}' tabIndex='0' />
+				<@input type='number' id='code_length' name='code_length' value='${(temporarycodeconfig.codeLength?c)!}' min=1 mandatory=true />
 			</@formGroup>
 			<@formGroup labelFor='validity_time' labelKey='#i18n{temporarycode.modify_temporarycodeconfig.labelValidityTime}' mandatory=true>
-				<@input type='text' id='validity_time' name='validity_time'  value='${temporarycodeconfig.validityTime!\'\'}' tabIndex='1' />
+				<@input type='number' id='validity_time' name='validity_time' value='${(temporarycodeconfig.validityTime?c)!}' min=1 mandatory=true />
 			</@formGroup>
 			<@formGroup labelFor='character_type' labelKey='#i18n{temporarycode.modify_temporarycodeconfig.labelCharacter}' mandatory=true>
-				<@select name='character_type' default_value='${(temporarycodeconfig.characterType)!}'  items=charactertype_list />
+				<@select name='character_type' default_value='${(temporarycodeconfig.characterType)!}' items=charactertype_list />
 			</@formGroup>
 			<@formGroup>
-				<@checkBox labelKey='#i18n{temporarycode.modify_temporarycodeconfig.labelDefault}' name='default' id='default' checked=temporarycodeconfig.default />
+				<@checkBox orientation='switch' value='true' labelKey='#i18n{temporarycode.modify_temporarycodeconfig.labelDefault}' name='default' id='default' checked=(temporarycodeconfig.default)!false />
 			</@formGroup>
-        <@actionButtons button1Name="action_modifyTemporaryCodeConfig" button2Name="view_manageTemporaryCodeConfig"/>
-    </@tform>
-	</@boxBody>
-</@box>
+			<@actionButtons button1Name='action_modifyTemporaryCodeConfig' url2='jsp/admin/plugins/temporarycode/ManageTemporaryCodeConfigs.jsp' />
+		</@tform>
+	</@pageColumn>
+</@pageContainer>
