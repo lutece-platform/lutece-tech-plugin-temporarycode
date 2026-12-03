@@ -35,7 +35,6 @@ package fr.paris.lutece.plugins.temporarycode.service;
 
 import java.sql.Timestamp;
 import java.time.Instant;
-import java.util.List;
 import java.util.Optional;
 
 import org.apache.commons.lang3.StringUtils;
@@ -45,30 +44,34 @@ import fr.paris.lutece.plugins.temporarycode.business.TemporaryCodeConfig;
 import fr.paris.lutece.plugins.temporarycode.business.TemporaryCodeConfigHome;
 import fr.paris.lutece.plugins.temporarycode.business.TemporaryCodeHome;
 import fr.paris.lutece.plugins.temporarycode.utils.TemporaryCodeUtils;
-import fr.paris.lutece.portal.service.spring.SpringContextService;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Instance;
+import jakarta.enterprise.inject.spi.CDI;
+import jakarta.inject.Inject;
 
 /**
  * 
  * TemporaryCodeService
  *
  */
+@ApplicationScoped
 public class TemporaryCodeService implements ITemporaryCodeService
 {
-    
-    private static TemporaryCodeService _temporaryCodeService;
-    
+    @Inject
+    private Instance<ICreateTemporaryCodeListener> _createListeners;
+
+    @Inject
+    private Instance<IRemoveTemporaryCodeListener> _removeListeners;
+
     /**
      * Class instance
      * @return instance of temporaryCodeService
+     * @deprecated inject {@link TemporaryCodeService} in a CDI bean, or use {@code CDI.current( ).select( TemporaryCodeService.class ).get( )}
      */
+    @Deprecated( since = "8.0", forRemoval = true )
     public static TemporaryCodeService getInstance( )
     {
-        if ( _temporaryCodeService == null )
-        {
-            _temporaryCodeService = new TemporaryCodeService( );
-        }
-        
-        return _temporaryCodeService;
+        return CDI.current( ).select( TemporaryCodeService.class ).get( );
     }
     
     /**
@@ -103,12 +106,7 @@ public class TemporaryCodeService implements ITemporaryCodeService
             TemporaryCodeHome.create( temporaryCode );
             
             //Listener after remove temporaryCode
-            List<ICreateTemporaryCodeListener> listListener = SpringContextService.getBeansOfType( ICreateTemporaryCodeListener.class );
-            
-            if( listListener != null )
-            {
-                listListener.forEach( l -> l.onCreate( temporaryCode ) );
-            }
+            _createListeners.forEach( l -> l.onCreate( temporaryCode ) );
             
             return temporaryCode;
         }
@@ -174,12 +172,7 @@ public class TemporaryCodeService implements ITemporaryCodeService
             TemporaryCodeHome.remove( temporaryCode.get( ).getId( ) );
             
             //Listener after remove temporaryCode
-            List<IRemoveTemporaryCodeListener> listListener = SpringContextService.getBeansOfType( IRemoveTemporaryCodeListener.class );
-            
-            if( listListener != null )
-            {
-                listListener.forEach( l -> l.onRemove( temporaryCode.get( ), false ) );
-            }
+            _removeListeners.forEach( l -> l.onRemove( temporaryCode.get( ), false ) );
         }       
     }
 

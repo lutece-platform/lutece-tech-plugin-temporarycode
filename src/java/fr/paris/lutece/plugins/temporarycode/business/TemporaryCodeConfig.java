@@ -33,7 +33,8 @@
  */
 package fr.paris.lutece.plugins.temporarycode.business;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotEmpty;
 import java.io.Serializable;
 /**
  * This is the business class for the object TemporaryCodeConfig
@@ -45,8 +46,10 @@ public class TemporaryCodeConfig implements Serializable
     // Variables declarations 
     private int _nId;
     
+    @Min( value = 1, message = "#i18n{temporarycode.validation.temporarycodeconfig.CodeLength.min}" )
     private int _nCodeLength;
     
+    @Min( value = 1, message = "#i18n{temporarycode.validation.temporarycodeconfig.ValidityTime.min}" )
     private int _nValidityTime;
     
     @NotEmpty( message = "#i18n{temporarycode.validation.temporarycodeconfig.Character.notEmpty}" )
