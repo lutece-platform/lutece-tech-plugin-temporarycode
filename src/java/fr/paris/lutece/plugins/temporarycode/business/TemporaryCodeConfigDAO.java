@@ -36,6 +36,7 @@
 package fr.paris.lutece.plugins.temporarycode.business;
 
 import fr.paris.lutece.portal.service.plugin.Plugin;
+import jakarta.enterprise.context.ApplicationScoped;
 import fr.paris.lutece.util.ReferenceList;
 import fr.paris.lutece.util.sql.DAOUtil;
 import java.sql.Statement;
@@ -47,7 +48,8 @@ import java.util.Optional;
 /**
  * This class provides Data Access methods for TemporaryCodeConfig objects
  */
-public final class TemporaryCodeConfigDAO implements ITemporaryCodeConfigDAO
+@ApplicationScoped
+public class TemporaryCodeConfigDAO implements ITemporaryCodeConfigDAO
 {
     // Constants
     private static final String SQL_QUERY_SELECT = "SELECT id_temporary_code_config, code_length, validity_time, character_type, default_temporary_code FROM temporary_code_config WHERE id_temporary_code_config = ?";

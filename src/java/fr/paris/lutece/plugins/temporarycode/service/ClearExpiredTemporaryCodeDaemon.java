@@ -40,7 +40,7 @@ import java.util.List;
 import fr.paris.lutece.plugins.temporarycode.business.TemporaryCode;
 import fr.paris.lutece.plugins.temporarycode.business.TemporaryCodeHome;
 import fr.paris.lutece.portal.service.daemon.Daemon;
-import fr.paris.lutece.portal.service.spring.SpringContextService;
+import jakarta.enterprise.inject.spi.CDI;
 
 /**
  * 
@@ -65,12 +65,7 @@ public class ClearExpiredTemporaryCodeDaemon extends Daemon
                 TemporaryCodeHome.remove( temporaryCode.getId( ) );
                 
                 //Listener after remove temporaryCode
-                List<IRemoveTemporaryCodeListener> listListener = SpringContextService.getBeansOfType( IRemoveTemporaryCodeListener.class );
-                
-                if( listListener != null )
-                {
-                    listListener.forEach( l -> l.onRemove( temporaryCode, true ) );
-                }
+                CDI.current( ).select( IRemoveTemporaryCodeListener.class ).forEach( l -> l.onRemove( temporaryCode, true ) );
             }
         }
     }
